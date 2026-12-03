@@ -1,6 +1,8 @@
+import pytest
 from selenium.webdriver.common.by import By
 from pages.login_pages import LoginPage
 
+@pytest.mark.smoke
  # validar que el menú de navegación esté presente
 
 def test_validar_menu(driver):

@@ -1,7 +1,9 @@
+import pytest
 from selenium.webdriver.common.by import By
 from pages.login_pages import LoginPage
 from selenium.common.exceptions import NoSuchElementException
 
+@pytest.mark.smoke
 def test_validar_menu(driver):
 
     login_page = LoginPage(driver)

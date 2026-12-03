@@ -1,6 +1,8 @@
+import pytest
 from selenium.webdriver.common.by import By
 from pages.login_pages import LoginPage
 
+@pytest.mark.smoke
 # validar titulo de la pagina
 def test_validar_titulo(driver):
 
