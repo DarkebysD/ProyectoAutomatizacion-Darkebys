@@ -1,14 +1,14 @@
-import pytest
-from test_credenciales import driver, test_ingreso_credenciales
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-import time
+from pages.login_pages import LoginPage
 
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException
+def test_validar_menu(driver):
 
-@pytest.fixture(scope="module")
+    login_page = LoginPage(driver)
+
+    login_page.login(
+        "problem_user",
+        "secret_sauce"
+    )
 
 # Validar que el carrito de compras esté vacío
 def test_validar_carrito(driver):
@@ -21,7 +21,6 @@ def test_validar_carrito(driver):
 def test_agregar_producto_al_carrito(driver):
     agregar_al_carrito_button = driver.find_element(By.ID, "add-to-cart-sauce-labs-backpack")
     agregar_al_carrito_button.click()
-    time.sleep(2)
 
 # Validar que el carrito de compras tenga un producto
 def test_validar_carrito_con_producto(driver):   
