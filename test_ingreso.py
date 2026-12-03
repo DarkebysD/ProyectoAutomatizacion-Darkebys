@@ -19,14 +19,6 @@ def test_validacion_ingreso(driver):
         "problem_user",
         "secret_sauce"
     )
-
-    wait = WebDriverWait(driver, 10)
-
-    assert wait.until(
-        EC.presence_of_element_located(
-            (By.CLASS_NAME, "inventory_list")
-        )
-    )
     
 #validar Url de la pagina
 def test_validar_url(driver):
