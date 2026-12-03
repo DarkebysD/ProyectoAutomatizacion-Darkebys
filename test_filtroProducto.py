@@ -1,14 +1,16 @@
-import pytest
-from test_credenciales import driver, test_ingreso_credenciales
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-import time
-
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+from pages.login_pages import LoginPage
 from selenium.common.exceptions import NoSuchElementException
 
-@pytest.fixture(scope="module")
+def test_validar_menu(driver):
+
+    login_page = LoginPage(driver)
+
+    login_page.login(
+        "problem_user",
+        "secret_sauce"
+    )
+
 # validar filtros de productos
 def test_validar_filtros(driver):
     filtro = driver.find_element(By.CLASS_NAME, "product_sort_container")
