@@ -6,6 +6,7 @@ import time
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
+from pages.login_pages import LoginPage
 
 @pytest.fixture(scope="module")
 def driver():
@@ -15,19 +16,16 @@ def driver():
     yield driver
     driver.quit() 
     
-
 # Ingreso de credenciales
+
 def test_ingreso_credenciales(driver):
-    time.sleep(5)
 
-    usuario = driver.find_element(By.ID, "user-name")
-    usuario.send_keys("problem_user")
-    time.sleep(2)
+    login_page = LoginPage(driver)
 
-    password = driver.find_element(By.ID, "password")
-    password.send_keys("secret_sauce")
-    time.sleep(2)
+    login_page.login(
+        "problem_user",
+        "secret_sauce"
+    )
+    print(driver.current_url)
 
-    login_button = driver.find_element(By.ID, "login-button")
-    login_button.click()
-    time.sleep(2)
+    assert "inventory" in driver.current_url
