@@ -22,3 +22,14 @@ class LoginPage:
         self.driver.find_element(
             *self._LOGIN_BUTTON
         ).click()
+
+    def hay_error(self):
+     try:
+        self.wait.until(
+            EC.visibility_of_element_located(
+                self._ERROR_MESSAGE
+            )
+        )
+        return True
+     except:
+        return False
