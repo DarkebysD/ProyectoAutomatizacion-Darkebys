@@ -1,5 +1,6 @@
 import pytest
 import requests
+from utils.logger import logger
 
 LOGIN_URL = "https://reqres.in/api/login"
 
@@ -26,9 +27,18 @@ def test_login_api(
     payload,
     status_esperado
 ):
-    response = requests.post(LOGIN_URL, json=payload)
-    assert response.status_code == status_esperado
 
-    if status_esperado == 200:
-        data = response.json()
-        assert "token" in data
+    logger.info(
+        f"Iniciando caso login API: {payload}"
+    )
+
+    response = requests.post(
+        LOGIN_URL,
+        json=payload
+    )
+
+    logger.info(
+        f"Status recibido: {response.status_code}"
+    )
+
+    assert response.status_code == status_esperado

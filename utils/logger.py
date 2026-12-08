@@ -1,0 +1,17 @@
+import logging
+import pathlib
+
+audit_dir = pathlib.Path("logs")
+audit_dir.mkdir(exist_ok=True)
+
+logging.basicConfig(
+    filename=str(audit_dir / "suite.log"),
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s - %(message)s",
+    datefmt="%H:%M:%S"
+    
+)
+
+force=True 
+
+logger = logging.getLogger("talentolab")
