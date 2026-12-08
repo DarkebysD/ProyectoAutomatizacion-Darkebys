@@ -14,3 +14,6 @@ def test_get_users():
      assert "first_name" in usuario
      assert "last_name" in usuario
      assert usuario["avatar"].endswith(".jpg")
+
+     assert "application/json" in response.headers["Content-Type"]
+     assert response.elapsed.total_seconds() < 1
